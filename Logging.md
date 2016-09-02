@@ -10,5 +10,79 @@
 ### Logstash Logback Encoder
 See [Logstash Logback Encoder](https://github.com/logstash/logstash-logback-encoder)
 
-haven't finished
+You have to use the LoggingEventCompositeJsonEncoder in order to use MDC, structured arguments etc.
+Sample logback.groovy:
 
+    appender("STDOUT", ConsoleAppender) {
+    encoder(LoggingEventCompositeJsonEncoder) {
+        providers(LoggingEventJsonProviders) {
+            pattern(LoggingEventPatternJsonProvider) {
+                pattern = """{ "level": "%-5level", "thread": "%thread", "logger": "%logger{36}" }"""
+            }
+            message(MessageJsonProvider)
+            mdc(MdcJsonProvider)
+            arguments(ArgumentsJsonProvider)
+            logstashMarkers(LogstashMarkersJsonProvider)
+            timestamp(LoggingEventFormattedTimestampJsonProvider)
+            stackTrace(StackTraceJsonProvider)
+        }
+    }
+}
+
+Do what you like with the pattern.
+
+### Application identifier
+Log messages will all be tagged with the kubernetes namespaces and container IDs, but you may want to add a label to every log message to identify your application, perhaps also a version. You could do this in your logging pattern or using MDC. e.g.
+
+    pattern = """{ "appName": "my-app", "appversion": "1.2.3", "level": "%-5level", "thread": ...etc
+
+### Add context with MDC
+See eg [MDC](http://logback.qos.ch/manual/mdc.html)
+
+Add name-value pairs to the MDC and they will be emitted along with any subsequent logging messages in the same thread until the MDC is cleared, and those entries will be indexed in elasticsearch for use as terms in Kibana.
+
+e.g. in an MVC app you could use an interceptor to add context to all logging messages emitted by the app during request processing:
+
+    ...
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+
+        MDC.clear();
+        MDC.put("userId", request.getRemoteUser());
+        MDC.put("userHost", request.getRemoteHost());
+
+        return true;
+    }
+
+
+    @Override
+    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+        MDC.clear();
+    }
+
+    ...
+
+Any subsequent logging messages during that request processing will also have the userId and userHost terms in the JSON.
+
+### Structured Arguments
+Emit a logging message using Logback and the message will appear in the JSON field message_json.message, eg
+
+    LOGGER.debug("CheckIncome: Nino - {} From Date - {} To Date - {}", nino, fromDate, toDate);
+
+would give
+
+    "message_json.message" : "CheckIncome: Nino - AA123456B From Date - 2001-01-01 To Date - 2010-01-01"
+
+However, use a Structured Argument and the property will also appear as a top level term in the JSON. eg
+
+    import static net.logstash.logback.argument.StructuredArguments.value;
+    ...
+    LOGGER.debug("CheckIncome: Nino - {} From Date - {} To Date - {}", value("nino", nino), fromDate, toDate);
+
+would give
+
+    "message_json.message" : "CheckIncome: Nino - AA123456B From Date - 2001-01-01 To Date - 2010-01-01"
+    "message_json.nino" : "AA123456B"
+
+The "message_json.nino" term can now easily be used in Kibana for creating filters, visualisations, etc
