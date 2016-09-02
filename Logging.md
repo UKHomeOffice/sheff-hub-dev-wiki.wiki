@@ -68,21 +68,21 @@ Any subsequent logging messages during that request processing will also have th
 ### Structured Arguments
 Emit a logging message using Logback and the message will appear in the JSON field message_json.message, eg
 
-    LOGGER.debug("CheckIncome: Nino - {} From Date - {} To Date - {}", nino, fromDate, toDate);
+    LOGGER.debug("CheckIncome: Nino - {}", nino);
 
 would give
 
-    "message_json.message" : "CheckIncome: Nino - AA123456B From Date - 2001-01-01 To Date - 2010-01-01"
+    "message_json.message" : "CheckIncome: Nino - AA123456B"
 
 However, use a Structured Argument and the property will also appear as a top level term in the JSON. eg
 
     import static net.logstash.logback.argument.StructuredArguments.value;
     ...
-    LOGGER.debug("CheckIncome: Nino - {} From Date - {} To Date - {}", value("nino", nino), fromDate, toDate);
+    LOGGER.debug("CheckIncome: Nino - {}", value("nino", nino));
 
 would give
 
-    "message_json.message" : "CheckIncome: Nino - AA123456B From Date - 2001-01-01 To Date - 2010-01-01"
+    "message_json.message" : "CheckIncome: Nino - AA123456B"
     "message_json.nino" : "AA123456B"
 
-The "message_json.nino" term can now easily be used in Kibana for creating filters, visualisations, etc
+The "message_json.nino" term can now more easily be used in Kibana for creating filters, visualisations, etc
