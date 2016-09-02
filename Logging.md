@@ -14,27 +14,27 @@ You have to use the LoggingEventCompositeJsonEncoder in order to use MDC, struct
 Sample logback.groovy:
 
     appender("STDOUT", ConsoleAppender) {
-    encoder(LoggingEventCompositeJsonEncoder) {
-        providers(LoggingEventJsonProviders) {
-            pattern(LoggingEventPatternJsonProvider) {
-                pattern = """{ "level": "%-5level", "thread": "%thread", "logger": "%logger{36}" }"""
-            }
-            message(MessageJsonProvider)
-            mdc(MdcJsonProvider)
-            arguments(ArgumentsJsonProvider)
-            logstashMarkers(LogstashMarkersJsonProvider)
-            timestamp(LoggingEventFormattedTimestampJsonProvider)
-            stackTrace(StackTraceJsonProvider)
-        }
+     encoder(LoggingEventCompositeJsonEncoder) {
+      providers(LoggingEventJsonProviders) {
+       pattern(LoggingEventPatternJsonProvider) {
+        pattern = """{"level": "%-5level", "thread": "%thread", "logger": "%logger{36}"}"""
+       }
+       message(MessageJsonProvider)
+       mdc(MdcJsonProvider)
+       arguments(ArgumentsJsonProvider)
+       logstashMarkers(LogstashMarkersJsonProvider)
+       timestamp(LoggingEventFormattedTimestampJsonProvider)
+       stackTrace(StackTraceJsonProvider)
+      }
+     }
     }
-}
 
 Do what you like with the pattern.
 
 ### Application identifier
 Log messages will all be tagged with the kubernetes namespaces and container IDs, but you may want to add a label to every log message to identify your application, perhaps also a version. You could do this in your logging pattern or using MDC. e.g.
 
-    pattern = """{ "appName": "my-app", "appversion": "1.2.3", "level": "%-5level", "thread": ...etc
+    pattern = """{"appName": "my-app", "appversion": "1.2.3", "level": ...etc
 
 ### Add context with MDC
 See eg [MDC](http://logback.qos.ch/manual/mdc.html)
@@ -46,7 +46,9 @@ e.g. in an MVC app you could use an interceptor to add context to all logging me
     ...
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+    public boolean preHandle(HttpServletRequest request,
+                             HttpServletResponse response, Object handler)
+    throws Exception {
 
         MDC.clear();
         MDC.put("userId", request.getRemoteUser());
@@ -57,7 +59,10 @@ e.g. in an MVC app you could use an interceptor to add context to all logging me
 
 
     @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+    public void postHandle(HttpServletRequest request,
+                           HttpServletResponse response, Object handler,
+                           ModelAndView modelAndView)
+    throws Exception {
         MDC.clear();
     }
 
