@@ -47,8 +47,8 @@ e.g. in an MVC app you could use an interceptor to add context to all logging me
 
     @Override
     public boolean preHandle(HttpServletRequest request,
-                             HttpServletResponse response, Object handler)
-    throws Exception {
+                             HttpServletResponse response,
+                             Object handler) throws Exception {
 
         MDC.clear();
         MDC.put("userId", request.getRemoteUser());
@@ -60,9 +60,9 @@ e.g. in an MVC app you could use an interceptor to add context to all logging me
 
     @Override
     public void postHandle(HttpServletRequest request,
-                           HttpServletResponse response, Object handler,
-                           ModelAndView modelAndView)
-    throws Exception {
+                           HttpServletResponse response,
+                           Object handler,
+                           ModelAndView modelAndView) throws Exception {
         MDC.clear();
     }
 
