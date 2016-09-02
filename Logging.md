@@ -91,3 +91,4 @@ would give
     "message_json.nino" : "AA123456B"
 
 The "message_json.nino" term can now more easily be used in Kibana for creating filters, visualisations, etc
+Objects will be marshalled to JSON via Jackson so the full structure will be available as indexed term (subject to the DSP ELK set-up working the way mine does...)
