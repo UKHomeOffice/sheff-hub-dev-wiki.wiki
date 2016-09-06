@@ -31,6 +31,12 @@ Sample logback.groovy:
 
 Do what you like with the pattern.
 
+This has to be for STD OUT/ERR, not files, because the DSP Logstash reads from there.
+
+You will need the appropriate library in your build eg
+
+    compile 'net.logstash.logback:logstash-logback-encoder:4.7'
+
 ### Application identifier
 Log messages will all be tagged with the kubernetes namespaces and container IDs, but you may want to add a label to every log message to identify your application, perhaps also a version. You could do this in your logging pattern or using MDC. e.g.
 
