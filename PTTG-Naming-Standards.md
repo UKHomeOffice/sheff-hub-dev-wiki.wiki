@@ -1,5 +1,4 @@
 
-## PTTG Naming Standards
 
 Service names are used in numerous places throughout our source code and delivery pipeline. We have applied a standard naming convention throughout these different artifacts to make them consistent and easily identifiable.  
 
