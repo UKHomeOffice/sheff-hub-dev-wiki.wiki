@@ -15,19 +15,19 @@ There may also be an optional 2nd sub service for services with two service type
 
 ### Areas to apply naming standards
 * Github repositories  
-     https://github.com/UKHomeOffice/pttg-fs-stub.git  
+     eg https://github.com/UKHomeOffice/pttg-fs-stub.git  
 
 * Deployment and build jobs (Jenkins\Drone)  
-    _PTTG_FS_STUB_BUILD_
+     eg _PTTG_FS_STUB_BUILD_
 
 * Build artifacts (jars)  
-    _pttg-fs-ui-0.1.0.jar_
+     eg _pttg-fs-ui-0.1.0.jar_
 
 * Quay docker image names  
 
 * Kubernetes configuration files and variables   
-    _pttg-fs-ui-deployment.yaml_
+     eg _pttg-fs-ui-deployment.yaml_
 
 * Deployed service URLs  
-     pt-i-dev.\<service name\>.dsp.notprod.homeoffice.gov.uk/
+     eg pt-i-dev.\<service name\>.dsp.notprod.homeoffice.gov.uk/
 
