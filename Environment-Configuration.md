@@ -1,8 +1,8 @@
-Configuration for services managed by Kubernetes, can be achieved at the pod level via environment variables. This allows the deployment of the same application code to different environments.
+Configuration for services managed by Kubernetes can be achieved via environment variables. This mechanism supports a Continuous Delivery pipeline as the application code does not need to know about environment specifics.
 
-For the PTTG Spring Boot projects, Spring boot facilitates externalisation of configuration and will override anything declared in application.properties (or other specified property file) with the environment variables provided by the Kubernetes deployment.
+For the PTTG Spring Boot projects, Spring boot facilitates externalisation of configuration in numerous ways. It will override any matching properties with the OS environment variables provided by the Kubernetes deployment. 
 
-The environment variables are specified in the Deployment yaml file, which is part of the Kubernetes configuration for the service.
+The environment variables are specified in the Deployment yaml file at the pod level, which is part of the Kubernetes configuration for the service. The environment variable must be in uppercase and any dots need to be replaced with underscores.
 
      - name: pttg-fs-ui
         image: quay.io/ukhomeofficedigital/pttg-fs-ui:{{.VERSION}}
