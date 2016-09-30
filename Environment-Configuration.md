@@ -19,4 +19,6 @@ The environment variables above will replace the properties provided with the ap
     server.port=8001
 
 
-See [here](https://github.com/UKHomeOffice/kube-pttg-fs-ui/blob/master/kd/dev/pttg-fs-ui-deployment.yaml) for full deployment yam
+See [here](https://github.com/UKHomeOffice/kube-pttg-fs-ui/blob/master/kd/dev/pttg-fs-ui-deployment.yaml) for full deployment yaml
+
+TODO vault - secure env vars
