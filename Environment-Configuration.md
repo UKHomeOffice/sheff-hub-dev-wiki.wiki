@@ -1,6 +1,8 @@
-Configuration for services managed by Kubernetes can be achieved at the pod level via environment variables. For PTTG spring boot projects, Spring boot will override anything declared in application.properties (or other specified property file) with the environment variables provided by the Kubernetes deployment.
+Configuration for services managed by Kubernetes can be achieved at the pod level via environment variables. This allows the deployment of the same application code to different environments.
 
-The environment variables are specified in the deployment yaml file which is part of the Kubernetes configuration for the service.
+For the PTTG Spring Boot projects, Spring boot facilitates externalisation of configuration and will override anything declared in application.properties (or other specified property file) with the environment variables provided by the Kubernetes deployment.
+
+The environment variables are specified in the Deployment yaml file, which is part of the Kubernetes configuration for the service.
 
      - name: pttg-fs-ui
         image: quay.io/ukhomeofficedigital/pttg-fs-ui:{{.VERSION}}
@@ -13,7 +15,7 @@ The environment variables are specified in the deployment yaml file which is par
             value: "-Xms512m -Xmx768m"  
 
 
-The environment variables above will replace the properties provided with the application artififact:
+The environment variables above will replace the properties provided in the application artifact:
 
     api.root=http:/localhost:8080
     server.port=8001
